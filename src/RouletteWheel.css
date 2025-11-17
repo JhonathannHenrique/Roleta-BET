@@ -34,21 +34,16 @@ body {
   gap: 40px;
   height: 480px;
   padding: 20px 30px 20px 50px; 
-  position: relative; /* Essencial para o posicionamento dos pseudo-elementos */
+  position: relative;
   
-  /* Textura de Feltro (mantida) */
   background-color: #004d26;
   background-image: 
     radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.2) 80%),
     url('data:image/svg+xml,%3Csvg width="6" height="6" viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23000000" fill-opacity="0.1" fill-rule="evenodd"%3E%3Cpath d="M5 0h1L0 6V5zM6 5v1H5z"/%3E%3C/g%3E%3C/svg%3E');
   
-  /* Camadas de Sombra: */
   box-shadow: 
-    /* 1. Borda de madeira principal (cor base) */
     0 0 0 20px #6F4E37,
-    /* 2. Sombra interna forte que a madeira projeta no feltro, criando profundidade */
     inset 8px 8px 15px rgba(0,0,0,0.6),
-    /* 3. Sombra externa sutil para destacar a mesa do fundo */
     0 10px 30px rgba(0, 0, 0, 0.4);
 
   border-radius: 80px 0 0 80px; 
@@ -60,20 +55,130 @@ body {
   top: 0; left: 0; right: 0; bottom: 0;
   border-radius: 80px 0 0 80px;
 
-  /* Sombra interna para simular uma borda chanfrada/arredondada na madeira */
   box-shadow: 
-    /* Brilho na parte de dentro e de cima */
     inset 2px 2px 4px rgba(255, 255, 255, 0.2), 
-    /* Sombra na parte de dentro e de baixo */
     inset -2px -2px 4px rgba(0, 0, 0, 0.3);
   
-  /* Mascaramos para que o box-shadow afete apenas a "borda" de 20px */
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  /* Define a área da borda (20px de espessura nos lados visíveis) */
   padding: 20px 0 20px 20px; 
-  pointer-events: none; /* Garante que não interfira com o conteúdo */
+  pointer-events: none;
+}
+
+/* --- PAINEL DE APOSTAS --- */
+.betting-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* --- Apenas estilize o H2 diretamente --- */
+.betting-panel h2 {
+  margin-bottom: 10px;
+  color: #FFD700;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ========================================================== */
+/* NOVOS ESTILOS PARA O WRAPPER E ÍCONE REPOSICIONADO         */
+/* ========================================================== */
+
+/* Novo container para o select e o ícone */
+.input-with-icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  position: relative; /* Necessário para a tooltip que está dentro do ícone */
+}
+
+/* Faz o select ocupar o espaço disponível */
+.input-with-icon-wrapper select {
+  flex-grow: 1;
+}
+
+.help-icon {
+  position: relative; /* Essencial para posicionar a tooltip */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #00695c;
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: help;
+  user-select: none;
+  flex-shrink: 0; /* Impede que o ícone seja espremido */
+}
+
+/* A caixa de tooltip (escondida por padrão) */
+.tooltip {
+  position: absolute;
+  /* MUDANÇA: Posiciona à direita do ícone */
+  left: calc(100% + 12px); 
+  top: 50%;
+  transform: translateY(-50%);
+  
+  width: 300px;
+  padding: 15px;
+  background-color: #263238;
+  border: 1px solid #455a64;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 20;
+  
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+
+  color: #eceff1;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* A seta da tooltip */
+.tooltip::after {
+  content: '';
+  position: absolute;
+  /* MUDANÇA: Aponta para a esquerda */
+  top: 50%;
+  right: 100%; /* Posiciona no lado esquerdo da tooltip */
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent #263238 transparent transparent;
+}
+
+/* Mostra a tooltip quando o mouse está sobre o ícone */
+.help-icon:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tooltip h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #FFD700;
+  border-bottom: 1px solid #455a64;
+  padding-bottom: 5px;
+}
+
+.tooltip ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tooltip li {
+  margin-bottom: 8px;
+}
+.tooltip li:last-child {
+  margin-bottom: 0;
 }
 
 
@@ -84,6 +189,7 @@ body {
   align-items: center;
   gap: 40px; 
   z-index: 1; 
+  position: relative; /* Essencial para o posicionamento do indicador */
 }
 
 /* --- GRÁFICO --- */
@@ -100,13 +206,6 @@ body {
 }
 
 /* --- ESTILOS DA ROLETA --- */
-.wheel-wrapper {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 .wheel {
   width: 400px;
   height: 400px;
@@ -116,6 +215,13 @@ body {
   transform-origin: center;
   border: 8px solid #333;
   box-shadow: inset 0 0 20px rgba(0,0,0,0.7), 0 0 25px rgba(0,0,0,0.5);
+  
+  /* ========================================================== */
+  /* ESTA É A LINHA QUE FAZ A ANIMAÇÃO FUNCIONAR!               */
+  /* Ela diz ao CSS para animar suavemente a propriedade 'transform' */
+  /* durante 4 segundos.                                         */
+  /* ========================================================== */
+  transition: transform 4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .wheel::after {
@@ -137,7 +243,6 @@ body {
   position: absolute;
   width: 100%;
   height: 100%;
-  /* MODIFICADO: A base da 'fatia' foi alargada para fechar os espaços */
   clip-path: polygon(50% 50%, 100% 45.75%, 100% 54.25%);
   transform-origin: 50% 50%;
   display: flex;
@@ -147,41 +252,36 @@ body {
 
 .wheel-number {
   position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%) rotate(90deg);
-  font-size: 14px;
+  top: 50%; 
+  right: 20px; 
+  transform: translateY(-50%) rotate(90deg);
+  font-size: 16px;
   font-weight: bold;
   color: white;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
   z-index: 5;
 }
+
 
 /* --- INDICADOR (SETA) AJUSTADO --- */
 .indicator {
   position: absolute;
-  top: -228px;
+  top: -20px; /* Posiciona acima da roleta */
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
   border-left: 15px solid transparent;
   border-right: 15px solid transparent;
-  border-top: 20px solid #FFD700; /* Aponta para baixo */
+  border-top: 20px solid #FFD700;
   z-index: 20;
   filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5));
 }
 
 
 /* --- ANIMAÇÃO --- */
-.wheel.spinning {
-  animation: spin-realistic 4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
+/* A animação @keyframes foi removida, pois agora usamos 'transition' */
 
-@keyframes spin-realistic {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(3600deg); }
-}
 
 /* --- PAINEL DE APOSTAS --- */
 .betting-panel-container {
@@ -258,6 +358,7 @@ body {
 
 /* --- INFORMAÇÕES DE SALDO E RESULTADO --- */
 .balance-info {
+  margin-top: 15px;
   font-size: 24px;
   font-weight: 600;
   text-align: center;
@@ -302,30 +403,18 @@ body {
 }
 
 .notification-popup.win {
-  background-color: #28a745; /* Verde para ganho */
+  background-color: #28a745;
 }
 
 .notification-popup.loss {
-  background-color: #dc3545; /* Vermelho para perda/aviso */
+  background-color: #dc3545;
 }
 
 @keyframes slide-in-out {
-  0% {
-    top: -100px;
-    opacity: 0;
-  }
-  15% {
-    top: 20px;
-    opacity: 1;
-  }
-  85% {
-    top: 20px;
-    opacity: 1;
-  }
-  100% {
-    top: -100px;
-    opacity: 0;
-  }
+  0% { top: -100px; opacity: 0; }
+  15% { top: 20px; opacity: 1; }
+  85% { top: 20px; opacity: 1; }
+  100% { top: -100px; opacity: 0; }
 }
 
 /* --- Tela de Game Over --- */
@@ -348,7 +437,7 @@ body {
   text-align: center;
   color: white;
   animation: scaleUp 0.5s ease 0.3s forwards;
-  opacity: 0; /* Inicia invisível para a animação */
+  opacity: 0;
 }
 
 .game-over-content h1 {
@@ -388,12 +477,6 @@ body {
 }
 
 @keyframes scaleUp {
-  from { 
-    opacity: 0;
-    transform: scale(0.8); 
-  }
-  to { 
-    opacity: 1;
-    transform: scale(1); 
-  }
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
 }
