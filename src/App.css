@@ -15,7 +15,7 @@
 
 .App-header {
   background-color: #282c34;
-  min-height: 100vh;
+  min-height: auto; /* Alterado de 80vh para auto para se ajustar ao conteúdo */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,6 +26,21 @@
 
 .App-link {
   color: #61dafb;
+}
+
+.header-text {
+  padding: 10px 20px; /* Padding vertical diminuído de 20px para 10px */
+  background-color: #1f2327;
+  text-align: center;
+  color: #FFD700;
+  border-bottom: 2px solid #FFD700;
+  flex-shrink: 0;
+  width: 100%; /* Garante que o header ocupe a largura total */
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 1.5rem; /* Opcional: Diminuir o tamanho da fonte do título */
 }
 
 @keyframes App-logo-spin {

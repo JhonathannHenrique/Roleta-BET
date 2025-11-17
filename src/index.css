@@ -1,13 +1,32 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* No seu arquivo App.css (versão final e corrigida) */
+
+.App {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;       /* Define a altura EXATA da tela */
+  overflow: hidden;    /* Esconde qualquer barra de rolagem */
+  background-color: #1a1a1a;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.header-text {
+  padding: 20px;
+  background-color: #1f2327;
+  text-align: center;
+  color: #f0f0f0;
+  border-bottom: 2px solid #333;
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+main {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  /* NOVO: Adicione esta linha para evitar que o main encolha */
+  overflow: auto; /* Adiciona scroll SÓ no main se for MUITO necessário (telas pequenas) */
 }
