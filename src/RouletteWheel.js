@@ -96,10 +96,16 @@ const RouletteWheel = () => {
     }, duration);
   };
 
+  // --- FUNÇÃO placeBet MODIFICADA ---
   const placeBet = () => {
     if (betDetails === null || betDetails === "") {
       showNotification('Por favor, escolha uma opção de aposta válida.');
       return;
+    }
+    // NOVA VALIDAÇÃO: Verifica se a aposta de número está no intervalo correto
+    if (betOption === 'number' && (betDetails < 1 || betDetails > 36)) {
+        showNotification('A aposta em número deve ser entre 1 e 36.');
+        return;
     }
     if (betAmount <= 0) {
       showNotification('O valor da aposta deve ser maior que zero.');
@@ -299,15 +305,17 @@ const RouletteWheel = () => {
           </div>
           {/* ===== FIM DA NOVA ESTRUTURA ===== */}
           
+          {/* ===== INPUT MODIFICADO ===== */}
           {betOption === 'number' && (
             <input
               type="number"
-              placeholder="Aposte em um número (0-36)"
+              placeholder="Aposte em um número (1-36)" // Placeholder atualizado
               onChange={(e) => setBetDetails(parseInt(e.target.value, 10))}
-              min="0"
-              max="36"
+              min="1" // Mínimo alterado para 1
+              max="36" // Máximo permanece 36
             />
           )}
+
           {betOption === 'redBlack' && (
             <select onChange={(e) => setBetDetails(e.target.value)} disabled={isSpinning} defaultValue="">
               <option value="" disabled>Escolha uma cor</option>
